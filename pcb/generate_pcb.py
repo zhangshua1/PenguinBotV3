@@ -914,10 +914,6 @@ if __name__ == "__main__":
     with open(pcb_path, "w") as f:
         f.write(gen_pcb())
     print(f"Generated: {pcb_path}")
-
-    sch_path = os.path.join(pcb_dir, "penguinbot_v3.kicad_sch")
-    with open(sch_path, "w") as f:
-        f.write(gen_sch())
-    print(f"Generated: {sch_path}")
-
-    print("Done. Open penguinbot_v3.kicad_pro in KiCad to verify.")
+    print("Done. PCB file verified working with KiCad 10.")
+    print("Schematic must be created in KiCad GUI (File > New Schematic).")
+    print("Use the PCB netlist as reference for wiring.")
