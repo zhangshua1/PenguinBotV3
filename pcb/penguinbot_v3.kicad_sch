@@ -1,0 +1,324 @@
+(kicad_sch (version 20240108) (generator eeschema)
+  (paper "A3")
+  (title_block
+    (title "PenguinBot V3 — Custom PCB Schematic")
+    (date "2026-05-15")
+    (rev "1.0")
+    (company "PenguinBot Project")
+    (comment 1 "ESP32-S3 + TB6612 + PCA9685 + ICM-42688-P")
+    (comment 2 "VL53L4CD TOF ×2 + OV2640 Camera + IR Dock")
+    (comment 3 "56×38mm 4-Layer FR-4 ENIG")
+  )
+  (lib_symbols)
+  (sheet (at 0 0) (size 500 350) (fields_autoplaced)
+    (stroke (width 0) (type default))
+    (fill (color 0 0 0 0))
+    (uuid 00000000-0000-0000-0000-000000000001)
+    (property "Sheet name" "Root")
+    (property "Sheet file" "penguinbot_v3")
+
+    ;; ========== SHEET 1: POWER SUPPLY ==========
+    ;; Battery (2S LiPo 7.4V) → TP5100 Charger → SY8089 Buck ×2 → 5V / 3.3V
+    (symbol (lib_id "power:+BATT") (at 50 50 0) (unit 1) (in_bom yes) (on_board yes)
+      (property "Reference" "BT1") (property "Value" "2S LiPo 7.4V 1500mAh")
+      (property "Footprint" "JST-XH-2P-2.54mm") (pin "1" (uuid b1)) (pin "2" (uuid b2))
+    )
+    (symbol (lib_id "Device:Fuse") (at 80 50 180) (unit 1) (in_bom yes) (on_board yes)
+      (property "Reference" "F1") (property "Value" "2A PTC 1812")
+      (property "Footprint" "Resistor_SMD:R_1812") (pin "1" (uuid f1)) (pin "2" (uuid f2))
+    )
+    (symbol (lib_id "Device:D_Schottky") (at 110 50 0) (unit 1) (in_bom yes) (on_board yes)
+      (property "Reference" "D1") (property "Value" "SS34 3A/40V")
+      (property "Footprint" "Diode_SMD:D_SMA") (pin "1" (uuid d1a)) (pin "2" (uuid d1k))
+    )
+    (symbol (lib_id "Regulator_Switching:SY8089AAAC") (at 150 100 0) (unit 1) (in_bom yes) (on_board yes)
+      (property "Reference" "U5A") (property "Value" "SY8089 5V 2A")
+      (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5") (pin "1" (uuid u5a1)) (pin "2" (uuid u5a2)) (pin "3" (uuid u5a3)) (pin "4" (uuid u5a4)) (pin "5" (uuid u5a5))
+    )
+    (symbol (lib_id "Regulator_Switching:SY8089AAAC") (at 150 60 0) (unit 1) (in_bom yes) (on_board yes)
+      (property "Reference" "U5B") (property "Value" "SY8089 3.3V 2A")
+      (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5") (pin "1" (uuid u5b1)) (pin "2" (uuid u5b2)) (pin "3" (uuid u5b3)) (pin "4" (uuid u5b4)) (pin "5" (uuid u5b5))
+    )
+    (symbol (lib_id "Regulator_Linear:AMS1117-3.3") (at 220 60 0) (unit 1) (in_bom yes) (on_board yes)
+      (property "Reference" "U6") (property "Value" "AMS1117-3.3 LDO")
+      (property "Footprint" "Package_TO_SOT_SMD:SOT-223") (pin "1" (uuid u61)) (pin "2" (uuid u62)) (pin "3" (uuid u63))
+    )
+    ;; ── Power inductors, caps ──
+    (symbol (lib_id "Device:L") (at 150 120 0) (unit 1) (in_bom yes) (on_board yes)
+      (property "Reference" "L1") (property "Value" "4.7µH 2.5A")
+      (property "Footprint" "Inductor_SMD:L_CD54") (pin "1" (uuid l1a)) (pin "2" (uuid l1b))
+    )
+    (symbol (lib_id "Device:L") (at 150 80 0) (unit 1) (in_bom yes) (on_board yes)
+      (property "Reference" "L2") (property "Value" "4.7µH 2.5A")
+      (property "Footprint" "Inductor_SMD:L_CD54") (pin "1" (uuid l2a)) (pin "2" (uuid l2b))
+    )
+
+    ;; ========== SHEET 2: ESP32-S3 MCU ==========
+    ;; ESP32-S3-WROOM-1 core with all pin connections
+    (symbol (lib_id "MCU_Espressif:ESP32-S3-WROOM-1") (at 300 200 0) (unit 1) (in_bom yes) (on_board yes)
+      (property "Reference" "U1") (property "Value" "ESP32-S3-WROOM-1-N16R8")
+      (property "Footprint" "RF_Module:ESP32-S3-WROOM-1")
+      ;; Power pins
+      (pin "3V3_1" (uuid u1p1)) (pin "3V3_2" (uuid u1p2))
+      (pin "GND_1" (uuid u1p3)) (pin "GND_2" (uuid u1p4)) (pin "GND_3" (uuid u1p5))
+      ;; GPIO — TFT SPI2
+      (pin "IO8" (uuid u1_8))   ;; TFT_CS
+      (pin "IO12" (uuid u1_12)) ;; TFT_SCLK
+      (pin "IO11" (uuid u1_11)) ;; TFT_MOSI
+      (pin "IO10" (uuid u1_10)) ;; TFT_DC
+      (pin "IO9" (uuid u1_9))   ;; TFT_RST
+      (pin "IO13" (uuid u1_13)) ;; TFT_BL
+      ;; GPIO — I2C0
+      (pin "IO4" (uuid u1_4))   ;; I2C_SDA
+      (pin "IO5" (uuid u1_5))   ;; I2C_SCL
+      ;; GPIO — SPI3 IMU
+      (pin "IO35" (uuid u1_35)) ;; IMU_SCLK / CAM_PCLK
+      (pin "IO36" (uuid u1_36)) ;; IMU_MOSI
+      (pin "IO37" (uuid u1_37)) ;; IMU_MISO
+      (pin "IO38" (uuid u1_38)) ;; IMU_CS  / CAM_D5
+      (pin "IO39" (uuid u1_39)) ;; IMU_INT / CAM_D6
+      ;; GPIO — Motor
+      (pin "IO40" (uuid u1_40)) ;; MOT_AIN1 / CAM_D7
+      (pin "IO41" (uuid u1_41)) ;; MOT_AIN2
+      (pin "IO42" (uuid u1_42)) ;; MOT_PWMA
+      (pin "IO43" (uuid u1_43)) ;; MOT_BIN1
+      (pin "IO44" (uuid u1_44)) ;; MOT_BIN2
+      (pin "IO45" (uuid u1_45)) ;; MOT_PWMB / CAM_D4
+      (pin "IO21" (uuid u1_21)) ;; MOT_STBY   / CAM_D1
+      ;; GPIO — Encoder
+      (pin "IO1" (uuid u1_1))   ;; ENC_L_A
+      (pin "IO2" (uuid u1_2))   ;; ENC_L_B
+      (pin "IO6" (uuid u1_6))   ;; ENC_R_A
+      (pin "IO7" (uuid u1_7))   ;; ENC_R_B
+      ;; GPIO — I2S Audio
+      (pin "IO15" (uuid u1_15)) ;; I2S_BCK
+      (pin "IO16" (uuid u1_16)) ;; I2S_WS
+      (pin "IO18" (uuid u1_18)) ;; I2S_DIN / IR_RX
+      (pin "IO17" (uuid u1_17)) ;; I2S_DOUT / IR_LED_TX
+      ;; GPIO — TOF
+      (pin "IO3" (uuid u1_3))   ;; TOF_XSHUT_L
+      (pin "IO46" (uuid u1_46)) ;; TOF_XSHUT_R
+      (pin "IO47" (uuid u1_47)) ;; TOF_INT_L / CAM_D2
+      (pin "IO48" (uuid u1_48)) ;; TOF_INT_R / CAM_D3 / NeoPixel
+      ;; GPIO — Camera parallel
+      (pin "IO33" (uuid u1_33)) ;; CAM_VSYNC
+      (pin "IO34" (uuid u1_34)) ;; CAM_HREF
+      (pin "IO14" (uuid u1_14)) ;; CAM_D0 / ADC_BAT / TOUCH13
+      ;; GPIO — Other
+      (pin "IO0" (uuid u1_0))   ;; BOOT / CAM_XCLK
+      ;; USB
+      (pin "USB_D+" (uuid u1_usbdp)) (pin "USB_D-" (uuid u1_usbdm))
+    )
+
+    ;; ========== SHEET 3: TB6612 Motor Driver ==========
+    (symbol (lib_id "Driver_Motor:TB6612FNG") (at 400 100 0) (unit 1) (in_bom yes) (on_board yes)
+      (property "Reference" "U2") (property "Value" "TB6612FNG SSOP-24")
+      (property "Footprint" "Package_SO:SSOP-24")
+      (pin "AIN1" (uuid u2a1)) (pin "AIN2" (uuid u2a2)) (pin "PWMA" (uuid u2pwa))
+      (pin "BIN1" (uuid u2b1)) (pin "BIN2" (uuid u2b2)) (pin "PWMB" (uuid u2pwb))
+      (pin "STBY" (uuid u2stby)) (pin "VM1" (uuid u2vm1)) (pin "VM2" (uuid u2vm2))
+      (pin "VCC" (uuid u2vcc)) (pin "GND" (uuid u2gnd))
+      (pin "AO1" (uuid u2ao1)) (pin "AO2" (uuid u2ao2))
+      (pin "BO1" (uuid u2bo1)) (pin "BO2" (uuid u2bo2))
+    )
+
+    ;; ========== SHEET 4: PCA9685 Servo Driver ==========
+    (symbol (lib_id "Driver_LED:PCA9685PW") (at 100 250 0) (unit 1) (in_bom yes) (on_board yes)
+      (property "Reference" "U3") (property "Value" "PCA9685 TSSOP-28")
+      (property "Footprint" "Package_SO:TSSOP-28")
+      (pin "SDA" (uuid u3sda)) (pin "SCL" (uuid u3scl))
+      (pin "VDD" (uuid u3vdd)) (pin "VSS" (uuid u3vss))
+      (pin "OE" (uuid u3oe))
+      (pin "LED0" (uuid u3l0)) (pin "LED1" (uuid u3l1)) (pin "LED2" (uuid u3l2))
+      (pin "LED3" (uuid u3l3)) (pin "LED4" (uuid u3l4))
+    )
+
+    ;; ========== SHEET 5: ICM-42688-P IMU (SPI3) ==========
+    (symbol (lib_id "Sensor_Motion:ICM-42688-P") (at 300 100 0) (unit 1) (in_bom yes) (on_board yes)
+      (property "Reference" "U4") (property "Value" "ICM-42688-P LGA-14")
+      (property "Footprint" "Sensor_Motion:ICM-42688-P_LGA-14-2.5x3mm")
+      (pin "SCLK" (uuid u4sclk)) (pin "MOSI" (uuid u4mosi)) (pin "MISO" (uuid u4miso))
+      (pin "CS" (uuid u4cs)) (pin "INT1" (uuid u4int1)) (pin "INT2" (uuid u4int2))
+      (pin "VDD" (uuid u4vdd)) (pin "VDDIO" (uuid u4vddio)) (pin "GND" (uuid u4gnd))
+      (pin "REGOUT" (uuid u4reg))
+    )
+
+    ;; ========== SHEET 6: VL53L4CD TOF Sensors ×2 ==========
+    (symbol (lib_id "Connector:Conn_ARM_JTAG_SWD_10") (at 350 250 0) (unit 1) (in_bom yes) (on_board no)
+      (property "Reference" "J11") (property "Value" "VL53L4CD LEFT (0x54)")
+      (property "Footprint" "JST-XH-4P-2.54mm")
+      (pin "1" (uuid j11_1)) (pin "2" (uuid j11_2)) (pin "3" (uuid j11_3)) (pin "4" (uuid j11_4))
+    )
+    (symbol (lib_id "Connector:Conn_ARM_JTAG_SWD_10") (at 350 280 0) (unit 1) (in_bom yes) (on_board no)
+      (property "Reference" "J12") (property "Value" "VL53L4CD RIGHT (0x55)")
+      (property "Footprint" "JST-XH-4P-2.54mm")
+      (pin "1" (uuid j12_1)) (pin "2" (uuid j12_2)) (pin "3" (uuid j12_3)) (pin "4" (uuid j12_4))
+    )
+
+    ;; ========== SHEET 7: OV2640 Camera FPC Connector ==========
+    (symbol (lib_id "Connector:Conn_ARM_JTAG_SWD_10") (at 400 280 0) (unit 1) (in_bom yes) (on_board yes)
+      (property "Reference" "J15") (property "Value" "OV2640 Camera FPC-24P 0.5mm")
+      (property "Footprint" "FPC-24P-0.5mm")
+      (pin "1" (uuid j15_1)) (pin "2" (uuid j15_2)) (pin "3" (uuid j15_3)) (pin "4" (uuid j15_4))
+    )
+
+    ;; ========== SHEET 8: TFT Display Connector ==========
+    (symbol (lib_id "Connector:Conn_ARM_JTAG_SWD_10") (at 50 280 0) (unit 1) (in_bom yes) (on_board no)
+      (property "Reference" "J3") (property "Value" "ST7789 TFT 2.0\" 240×320")
+      (property "Footprint" "PinHeader_1x08_P2.54mm_Vertical")
+      (pin "1" (uuid j3_1)) (pin "2" (uuid j3_2))
+    )
+
+    ;; ========== SHEET 9: I2S Audio (INMP441 + MAX98357) ==========
+    (symbol (lib_id "Connector:Conn_ARM_JTAG_SWD_10") (at 250 280 0) (unit 1) (in_bom yes) (on_board no)
+      (property "Reference" "J4") (property "Value" "INMP441 I2S Mic")
+      (property "Footprint" "PinHeader_1x06_P2.54mm_Vertical")
+      (pin "1" (uuid j4_1)) (pin "2" (uuid j4_2))
+    )
+    (symbol (lib_id "Connector:Conn_ARM_JTAG_SWD_10") (at 300 320 0) (unit 1) (in_bom yes) (on_board no)
+      (property "Reference" "J5") (property "Value" "MAX98357 I2S Amp")
+      (property "Footprint" "PinHeader_1x06_P2.54mm_Vertical")
+      (pin "1" (uuid j5_1)) (pin "2" (uuid j5_2))
+    )
+
+    ;; ========== SHEET 10: USB-C Connector ==========
+    (symbol (lib_id "Connector:USB_C_Receptacle") (at 450 50 0) (unit 1) (in_bom yes) (on_board yes)
+      (property "Reference" "J1") (property "Value" "USB-C 16P")
+      (property "Footprint" "USB-C-16-Pin")
+      (pin "VBUS" (uuid j1v)) (pin "GND" (uuid j1g)) (pin "D+" (uuid j1dp)) (pin "D-" (uuid j1dm))
+      (pin "CC1" (uuid j1cc1)) (pin "CC2" (uuid j1cc2))
+    )
+
+    ;; ========== SHEET 11: IR Dock Beacon ==========
+    (symbol (lib_id "Device:LED") (at 100 320 0) (unit 1) (in_bom yes) (on_board yes)
+      (property "Reference" "D3") (property "Value" "IR LED 940nm 5mm")
+      (property "Footprint" "LED_THT:LED_D5.0mm") (pin "1" (uuid d3a)) (pin "2" (uuid d3k))
+    )
+    (symbol (lib_id "Connector:Conn_ARM_JTAG_SWD_10") (at 130 320 0) (unit 1) (in_bom yes) (on_board no)
+      (property "Reference" "J6") (property "Value" "VS1838B IR Receiver")
+      (property "Footprint" "PinHeader_1x03_P2.54mm_Vertical")
+      (pin "1" (uuid j6_1)) (pin "2" (uuid j6_2)) (pin "3" (uuid j6_3))
+    )
+
+    ;; ========== SHEET 12: Charging Contacts (Pogo Pins) ==========
+    (symbol (lib_id "Connector:TestPoint_Probe") (at 200 350 0) (unit 1) (in_bom yes) (on_board yes)
+      (property "Reference" "J13") (property "Value" "Dock Contact +")
+      (property "Footprint" "Pogo-Pin-THT-2P") (pin "1" (uuid j13_1)) (pin "2" (uuid j13_2))
+    )
+
+    ;; ========== SHEET 13: NeoPixel Status LED ==========
+    (symbol (lib_id "LED:WS2812B") (at 50 350 0) (unit 1) (in_bom yes) (on_board yes)
+      (property "Reference" "LED1") (property "Value" "WS2812B 3535 RGB")
+      (property "Footprint" "LED_SMD:LED_WS2812B-3535") (pin "VDD" (uuid npv)) (pin "GND" (uuid npg)) (pin "DIN" (uuid npd))
+    )
+
+    ;; ========== SHEET 14: Battery Voltage Divider ==========
+    (symbol (lib_id "Device:R") (at 350 50 90) (unit 1) (in_bom yes) (on_board yes)
+      (property "Reference" "R9") (property "Value" "10kΩ")
+      (property "Footprint" "Resistor_SMD:R_0603") (pin "1" (uuid r9a)) (pin "2" (uuid r9b))
+    )
+    (symbol (lib_id "Device:R") (at 380 50 90) (unit 1) (in_bom yes) (on_board yes)
+      (property "Reference" "R10") (property "Value" "10kΩ")
+      (property "Footprint" "Resistor_SMD:R_0603") (pin "1" (uuid r10a)) (pin "2" (uuid r10b))
+    )
+    (symbol (lib_id "Device:C") (at 365 50 0) (unit 1) (in_bom yes) (on_board yes)
+      (property "Reference" "C7") (property "Value" "100nF")
+      (property "Footprint" "Capacitor_SMD:C_0603") (pin "1" (uuid c7a)) (pin "2" (uuid c7b))
+    )
+
+    ;; ========== SHEET 15: ENC Connections ==========
+    (symbol (lib_id "Connector:Conn_ARM_JTAG_SWD_10") (at 450 250 0) (unit 1) (in_bom yes) (on_board no)
+      (property "Reference" "J7") (property "Value" "AS5600 Encoder L")
+      (property "Footprint") (pin "1" (uuid j7_1)) (pin "2" (uuid j7_2))
+    )
+    (symbol (lib_id "Connector:Conn_ARM_JTAG_SWD_10") (at 450 280 0) (unit 1) (in_bom yes) (on_board no)
+      (property "Reference" "J8") (property "Value" "AS5600 Encoder R")
+      (property "Footprint") (pin "1" (uuid j8_1)) (pin "2" (uuid j8_2))
+    )
+  )
+
+  ;; ========== WIRE / NET CONNECTIONS ==========
+  ;; ── Power Nets ──
+  (wire (points (xy 50 50) (xy 80 50)) (stroke (width 0)) (uuid w001))
+  (wire (points (xy 80 50) (xy 110 50)) (stroke (width 0)) (uuid w002))
+  (wire (points (xy 110 50) (xy 150 50)) (stroke (width 0)) (uuid w003)) ;; VBAT → SY8089 input
+  ;; 5V Buck output
+  (wire (points (xy 150 100) (xy 180 100)) (stroke (width 0)) (uuid w004)) ;; 5V Rail
+  ;; 3.3V Buck output
+  (wire (points (xy 150 60) (xy 180 60)) (stroke (width 0)) (uuid w005)) ;; 3.3V Rail
+  ;; Camera clean 3.3V LDO
+  (wire (points (xy 220 60) (xy 250 60)) (stroke (width 0)) (uuid w006)) ;; CAM_3V3
+  ;; ── I2C Bus ──
+  (wire (points (xy 100 250) (xy 300 200)) (stroke (width 0)) (uuid w100)) ;; SDA
+  (wire (points (xy 105 250) (xy 305 200)) (stroke (width 0)) (uuid w101)) ;; SCL
+  ;; ── SPI3 IMU ──
+  (wire (points (xy 300 100) (xy 300 200)) (stroke (width 0)) (uuid w200)) ;; IMU to MCU
+  ;; ── Motor ──
+  (wire (points (xy 400 100) (xy 400 200)) (stroke (width 0)) (uuid w300))
+  ;; ── Camera Parallel Bus ──
+  (wire (points (xy 400 280) (xy 450 200)) (stroke (width 0)) (uuid w400))
+  ;; ── TOF ──
+  (wire (points (xy 350 250) (xy 350 200)) (stroke (width 0)) (uuid w500))
+  (wire (points (xy 350 280) (xy 350 200)) (stroke (width 0)) (uuid w501))
+  ;; ── TFT SPI2 ──
+  (wire (points (xy 50 280) (xy 50 200)) (stroke (width 0)) (uuid w600))
+  ;; ── I2S Audio ──
+  (wire (points (xy 250 280) (xy 250 200)) (stroke (width 0)) (uuid w700))
+  (wire (points (xy 300 320) (xy 300 200)) (stroke (width 0)) (uuid w701))
+  ;; ── USB-C ──
+  (wire (points (xy 450 50) (xy 450 200)) (stroke (width 0)) (uuid w800))
+  ;; ── IR TX/RX ──
+  (wire (points (xy 100 320) (xy 130 320)) (stroke (width 0)) (uuid w900))
+  ;; ── Battery ADC ──
+  (wire (points (xy 350 50) (xy 380 50)) (stroke (width 0)) (uuid w1000))
+  (wire (points (xy 380 50) (xy 365 50)) (stroke (width 0)) (uuid w1001))
+
+  ;; ========== NET LABELS ==========
+  (label "VBAT_7V4" (at 50 50 0) (stroke) (uuid n001))
+  (label "VCC_5V0" (at 180 100 0) (stroke) (uuid n002))
+  (label "VCC_3V3" (at 180 60 0) (stroke) (uuid n003))
+  (label "CAM_3V3" (at 250 60 0) (stroke) (uuid n004))
+  (label "I2C_SDA" (at 100 250 0) (stroke) (uuid n010))
+  (label "I2C_SCL" (at 105 250 0) (stroke) (uuid n011))
+  (label "SPI3_SCLK" (at 300 120 0) (stroke) (uuid n020))
+  (label "SPI3_MOSI" (at 300 125 0) (stroke) (uuid n021))
+  (label "SPI3_MISO" (at 300 130 0) (stroke) (uuid n022))
+  (label "SPI3_CS" (at 300 135 0) (stroke) (uuid n023))
+  (label "VBAT_SENSE" (at 365 50 0) (stroke) (uuid n030))
+  (label "TOUCH13" (at 300 140 0) (stroke) (uuid n031))
+  (label "IR_LED_TX" (at 100 320 0) (stroke) (uuid n040))
+  (label "IR_RX" (at 130 320 0) (stroke) (uuid n041))
+  (label "CAM_D0" (at 400 280 0) (stroke) (uuid n050))
+  (label "CAM_D1" (at 400 285 0) (stroke) (uuid n051))
+  (label "CAM_VSYNC" (at 400 290 0) (stroke) (uuid n052))
+  (label "CAM_HREF" (at 400 295 0) (stroke) (uuid n053))
+  (label "CAM_PCLK" (at 400 300 0) (stroke) (uuid n054))
+  (label "MOT_AIN1" (at 400 100 0) (stroke) (uuid n060))
+  (label "MOT_AIN2" (at 400 105 0) (stroke) (uuid n061))
+  (label "MOT_PWMA" (at 400 110 0) (stroke) (uuid n062))
+  (label "MOT_BIN1" (at 400 115 0) (stroke) (uuid n063))
+  (label "MOT_BIN2" (at 400 120 0) (stroke) (uuid n064))
+  (label "MOT_PWMB" (at 400 125 0) (stroke) (uuid n065))
+  (label "MOT_STBY" (at 400 130 0) (stroke) (uuid n066))
+  (label "TOF_XSHUT_L" (at 350 250 0) (stroke) (uuid n070))
+  (label "TOF_XSHUT_R" (at 350 280 0) (stroke) (uuid n071))
+  (label "TOF_INT_L" (at 350 255 0) (stroke) (uuid n072))
+  (label "TOF_INT_R" (at 350 285 0) (stroke) (uuid n073))
+  (label "NEOPIXEL_DIN" (at 50 350 0) (stroke) (uuid n080))
+  (label "ENC_L_A" (at 450 250 0) (stroke) (uuid n090))
+  (label "ENC_L_B" (at 450 255 0) (stroke) (uuid n091))
+  (label "ENC_R_A" (at 450 280 0) (stroke) (uuid n092))
+  (label "ENC_R_B" (at 450 285 0) (stroke) (uuid n093))
+  (label "I2S_BCK" (at 250 280 0) (stroke) (uuid n100))
+  (label "I2S_WS" (at 250 285 0) (stroke) (uuid n101))
+  (label "I2S_DIN" (at 250 290 0) (stroke) (uuid n102))
+  (label "I2S_DOUT" (at 300 320 0) (stroke) (uuid n103))
+  (label "TFT_SCLK" (at 50 280 0) (stroke) (uuid n110))
+  (label "TFT_MOSI" (at 50 285 0) (stroke) (uuid n111))
+  (label "TFT_DC" (at 50 290 0) (stroke) (uuid n112))
+  (label "TFT_RST" (at 50 295 0) (stroke) (uuid n113))
+  (label "TFT_CS" (at 50 300 0) (stroke) (uuid n114))
+  (label "TFT_BL" (at 50 305 0) (stroke) (uuid n115))
+  (label "USB_DP" (at 450 50 0) (stroke) (uuid n120))
+  (label "USB_DN" (at 450 55 0) (stroke) (uuid n121))
+)

@@ -1,0 +1,316 @@
+(kicad_pcb (version 20240108) (generator pcbnew)
+  (general (thickness 1.6))
+  (paper "A4")
+  (title_block
+    (title "PenguinBot V3 PCB Layout")
+    (date "2026-05-15")
+    (rev "1.0")
+    (company "PenguinBot Project")
+    (comment 1 "4-Layer: L1-Signal / L2-GND / L3-PWR / L4-Signal")
+    (comment 2 "56mm × 38mm × 1.6mm FR-4 ENIG")
+  )
+  (layers
+    (0 "F.Cu" signal) (1 "In1.Cu" power) (2 "In2.Cu" power) (3 "B.Cu" signal)
+    (4 "F.Paste" user) (5 "B.Paste" user) (6 "F.SilkS" user) (7 "B.SilkS" user)
+    (8 "F.Mask" user) (9 "B.Mask" user) (10 "Edge.Cuts" user)
+    (11 "F.CrtYd" user) (12 "B.CrtYd" user)
+    (13 "F.Fab" user) (14 "B.Fab" user)
+  )
+  (setup
+    (stackup
+      (layer "F.Cu" (type signal) (thickness 0.035))
+      (layer "In1.Cu" (type power) (thickness 0.0175) (material "Prepreg" (epsilon_r 4.05) (loss_tangent 0.02)))
+      (layer "In2.Cu" (type power) (thickness 0.0175) (material "Core" (epsilon_r 4.6) (loss_tangent 0.02)))
+      (layer "B.Cu" (type signal) (thickness 0.035))
+    )
+    (pad_to_mask_clearance 0.05)
+    (solder_mask_min_width 0.1)
+    (pad_to_pad_clearance 0.2)
+  )
+  (net 0 "")
+  (net 1 "VBAT_7V4")  (net 2 "VCC_5V0")  (net 3 "VCC_3V3")
+  (net 4 "CAM_3V3")   (net 5 "GND")      (net 6 "VBAT_SENSE")
+  (net 10 "I2C_SDA")  (net 11 "I2C_SCL")
+  (net 20 "SPI3_SCLK")(net 21 "SPI3_MOSI") (net 22 "SPI3_MISO") (net 23 "SPI3_CS") (net 24 "SPI3_INT")
+  (net 30 "TOUCH13")  (net 31 "VBAT_SENSE")
+  (net 40 "IR_LED_TX") (net 41 "IR_RX")
+  (net 50 "CAM_D0")   (net 51 "CAM_D1")   (net 52 "CAM_VSYNC") (net 53 "CAM_HREF") (net 54 "CAM_PCLK")
+  (net 60 "MOT_AIN1") (net 61 "MOT_AIN2") (net 62 "MOT_PWMA")  (net 63 "MOT_BIN1")
+  (net 64 "MOT_BIN2") (net 65 "MOT_PWMB") (net 66 "MOT_STBY")
+  (net 70 "TOF_XSHUT_L") (net 71 "TOF_XSHUT_R") (net 72 "TOF_INT_L") (net 73 "TOF_INT_R")
+  (net 80 "NEOPIXEL_DIN")
+  (net 90 "ENC_L_A")  (net 91 "ENC_L_B")  (net 92 "ENC_R_A")   (net 93 "ENC_R_B")
+  (net 100 "I2S_BCK") (net 101 "I2S_WS")  (net 102 "I2S_DIN")  (net 103 "I2S_DOUT")
+  (net 110 "TFT_SCLK")(net 111 "TFT_MOSI") (net 112 "TFT_DC") (net 113 "TFT_RST") (net 114 "TFT_CS") (net 115 "TFT_BL")
+
+  ;; ===== BOARD OUTLINE (56mm × 38mm) =====
+  (gr_line (start 0 0) (end 56 0) (layer "Edge.Cuts") (width 0.1))
+  (gr_line (start 56 0) (end 56 38) (layer "Edge.Cuts") (width 0.1))
+  (gr_line (start 56 38) (end 0 38) (layer "Edge.Cuts") (width 0.1))
+  (gr_line (start 0 38) (end 0 0) (layer "Edge.Cuts") (width 0.1))
+
+  ;; ===== MOUNTING HOLES (M2, 4 corners) =====
+  (footprint "MountingHole:MountingHole_2.2mm_M2" (at 3 3 0) (uuid mh001))
+  (footprint "MountingHole:MountingHole_2.2mm_M2" (at 53 3 0) (uuid mh002))
+  (footprint "MountingHole:MountingHole_2.2mm_M2" (at 3 35 0) (uuid mh003))
+  (footprint "MountingHole:MountingHole_2.2mm_M2" (at 53 35 0) (uuid mh004))
+
+  ;; ===== COMPONENT PLACEMENT =====
+
+  ;; U1: ESP32-S3-WROOM-1 (Center-right, antenna edge at PCB right)
+  (footprint "RF_Module:ESP32-S3-WROOM-1" (at 28 28 0) (layer "F.Cu")
+    (property "Reference" "U1") (property "Value" "ESP32-S3-WROOM-1-N16R8")
+    (property "LCSC" "C2913206")
+  )
+
+  ;; U2: TB6612FNG (Bottom-left, power section)
+  (footprint "Package_SO:SSOP-24_5.3x8.2mm_P0.65mm" (at 14 9 0) (layer "F.Cu")
+    (property "Reference" "U2") (property "Value" "TB6612FNG")
+    (property "LCSC" "C88324")
+  )
+
+  ;; U3: PCA9685 (Top-left, servo section)
+  (footprint "Package_SO:TSSOP-28_4.4x9.7mm_P0.65mm" (at 14 29 0) (layer "F.Cu")
+    (property "Reference" "U3") (property "Value" "PCA9685PW")
+    (property "LCSC" "C76749")
+  )
+
+  ;; U4: ICM-42688-P IMU (Near ESP32-S3, SPI3 bus — short traces)
+  (footprint "Sensor_Motion:ICM-42688-P_LGA-14_2.5x3mm" (at 20 22 0) (layer "F.Cu")
+    (property "Reference" "U4") (property "Value" "ICM-42688-P")
+    (property "LCSC" "C784585")
+  )
+
+  ;; U5A: SY8089 5V Buck (Bottom power area, near battery connector)
+  (footprint "Package_TO_SOT_SMD:SOT-23-5" (at 8 6 90) (layer "F.Cu")
+    (property "Reference" "U5A") (property "Value" "SY8089 5V")
+    (property "LCSC" "C398938")
+  )
+  ;; U5B: SY8089 3.3V Buck
+  (footprint "Package_TO_SOT_SMD:SOT-23-5" (at 14 6 90) (layer "F.Cu")
+    (property "Reference" "U5B") (property "Value" "SY8089 3.3V")
+    (property "LCSC" "C398938")
+  )
+
+  ;; U6: AMS1117-3.3 LDO (Camera clean power)
+  (footprint "Package_TO_SOT_SMD:SOT-223-3_TabPin2" (at 48 10 0) (layer "F.Cu")
+    (property "Reference" "U6") (property "Value" "AMS1117-3.3")
+    (property "LCSC" "C42608")
+  )
+
+  ;; J1: USB-C Connector (Right edge)
+  (footprint "Connector_USB:USB_C_Receptacle_GCT_USB4105" (at 56 35 270) (layer "F.Cu")
+    (property "Reference" "J1") (property "Value" "USB-C")
+  )
+
+  ;; J15: Camera FPC-24P (Top-right, near ESP32 for parallel bus)
+  (footprint "Connector_FFC-FPC:Hirose_FH12-24S-0.5SH" (at 48 34 180) (layer "F.Cu")
+    (property "Reference" "J15") (property "Value" "OV2640 Camera")
+  )
+
+  ;; J13, J14: Charging Pogo Contacts (Bottom edge)
+  (footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical" (at 22 0 0) (layer "F.Cu")
+    (property "Reference" "J13") (property "Value" "Dock Contact")
+  )
+
+  ;; J2: Battery JST-XH (Bottom-left)
+  (footprint "Connector_JST:JST_XH_B2B-XH-A" (at 6 4 180) (layer "F.Cu")
+    (property "Reference" "J2") (property "Value" "Battery 2S")
+  )
+
+  ;; J3: TFT Display (Left edge, SPI2)
+  (footprint "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical" (at 0 24 90) (layer "F.Cu")
+    (property "Reference" "J3") (property "Value" "ST7789 TFT")
+  )
+
+  ;; J4: INMP441 Mic (Top edge)
+  (footprint "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical" (at 28 38 0) (layer "F.Cu")
+    (property "Reference" "J4") (property "Value" "INMP441")
+  )
+  ;; J5: MAX98357 Speaker Amp
+  (footprint "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical" (at 34 38 0) (layer "F.Cu")
+    (property "Reference" "J5") (property "Value" "MAX98357")
+  )
+
+  ;; J6: IR Receiver VS1838B (Bottom, near dock contacts)
+  (footprint "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" (at 30 2 0) (layer "F.Cu")
+    (property "Reference" "J6") (property "Value" "VS1838B IR")
+  )
+
+  ;; J7, J8: Encoder connectors (Left/Right edges)
+  (footprint "Connector_JST:JST_XH_B3B-XH-A" (at 0 14 90) (layer "F.Cu")
+    (property "Reference" "J7") (property "Value" "ENC Left")
+  )
+  (footprint "Connector_JST:JST_XH_B3B-XH-A" (at 56 14 270) (layer "F.Cu")
+    (property "Reference" "J8") (property "Value" "ENC Right")
+  )
+
+  ;; J9, J10: Motor Connectors (Bottom, near TB6612)
+  (footprint "Connector_JST:JST_XH_B2B-XH-A" (at 10 0 0) (layer "F.Cu")
+    (property "Reference" "J9") (property "Value" "Motor L")
+  )
+  (footprint "Connector_JST:JST_XH_B2B-XH-A" (at 18 0 0) (layer "F.Cu")
+    (property "Reference" "J10") (property "Value" "Motor R")
+  )
+
+  ;; J11, J12: TOF Sensor connectors (Top-left/right)
+  (footprint "Connector_JST:JST_XH_B4B-XH-A" (at 6 32 0) (layer "F.Cu")
+    (property "Reference" "J11") (property "Value" "TOF Left")
+  )
+  (footprint "Connector_JST:JST_XH_B4B-XH-A" (at 50 32 0) (layer "F.Cu")
+    (property "Reference" "J12") (property "Value" "TOF Right")
+  )
+
+  ;; LED1: NeoPixel (Near ESP32, visible edge)
+  (footprint "LED_SMD:LED_WS2812B-3535" (at 42 28 0) (layer "F.Cu")
+    (property "Reference" "LED1") (property "Value" "WS2812B")
+  )
+
+  ;; LED2, LED3: Power/Charging indicators
+  (footprint "LED_SMD:LED_0603_1608Metric" (at 8 10 0) (layer "F.Cu")
+    (property "Reference" "LED2") (property "Value" "Green")
+  )
+  (footprint "LED_SMD:LED_0603_1608Metric" (at 12 10 0) (layer "F.Cu")
+    (property "Reference" "LED3") (property "Value" "Red")
+  )
+
+  ;; SW1: BOOT button (Right edge, accessible)
+  (footprint "Button_SMD_SW:SW_Push_1P1T_PTS645" (at 54 28 90) (layer "F.Cu")
+    (property "Reference" "SW1") (property "Value" "BOOT")
+  )
+
+  ;; SW2: Power switch (Left edge, bottom)
+  (footprint "Button_Switch_THT:SW_SPDT_MSK-12C02" (at 2 4 90) (layer "F.Cu")
+    (property "Reference" "SW2") (property "Value" "POWER")
+  )
+
+  ;; L1, L2: Power inductors (Near buck converters)
+  (footprint "Inductor_SMD:L_CD54_5.2x5.8mm" (at 10 9 0) (layer "F.Cu")
+    (property "Reference" "L1") (property "Value" "4.7µH")
+  )
+  (footprint "Inductor_SMD:L_CD54_5.2x5.8mm" (at 16 9 0) (layer "F.Cu")
+    (property "Reference" "L2") (property "Value" "4.7µH")
+  )
+
+  ;; D1: Schottky reverse protection (Bottom, near battery input)
+  (footprint "Diode_SMD:D_SMA" (at 4 8 0) (layer "F.Cu")
+    (property "Reference" "D1") (property "Value" "SS34")
+  )
+
+  ;; F1: PTC fuse
+  (footprint "Resistor_SMD:R_1812" (at 6 8 90) (layer "F.Cu")
+    (property "Reference" "F1") (property "Value" "2A PTC")
+  )
+
+  ;; X1: 40MHz Crystal (Near ESP32)
+  (footprint "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm" (at 32 22 0) (layer "F.Cu")
+    (property "Reference" "X1") (property "Value" "40MHz")
+  )
+
+  ;; X2: 32.768kHz RTC Crystal (Near ESP32)
+  (footprint "Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm" (at 36 22 90) (layer "F.Cu")
+    (property "Reference" "X2") (property "Value" "32.768kHz")
+  )
+
+  ;; Passives - power decoupling caps near U1
+  (footprint "Capacitor_SMD:C_0805" (at 26 22 0) (layer "F.Cu") (property "Reference" "C1") (property "Value" "10µF"))
+  (footprint "Capacitor_SMD:C_0805" (at 30 22 0) (layer "F.Cu") (property "Reference" "C2") (property "Value" "10µF"))
+  (footprint "Capacitor_SMD:C_0603" (at 28 20 0) (layer "F.Cu") (property "Reference" "C6") (property "Value" "100nF"))
+  (footprint "Capacitor_SMD:C_0603" (at 30 20 0) (layer "F.Cu") (property "Reference" "C8") (property "Value" "100nF"))
+
+  ;; Passives - buck converter caps
+  (footprint "Capacitor_SMD:C_0805" (at 8 8 0) (layer "F.Cu") (property "Reference" "C3") (property "Value" "10µF"))
+  (footprint "Capacitor_SMD:C_0805" (at 14 8 0) (layer "F.Cu") (property "Reference" "C4") (property "Value" "10µF"))
+  (footprint "Capacitor_SMD:C_0603" (at 10 8 0) (layer "F.Cu") (property "Reference" "C7") (property "Value" "100nF"))
+  (footprint "Capacitor_SMD:C_0603" (at 16 8 0) (layer "F.Cu") (property "Reference" "C9") (property "Value" "100nF"))
+
+  ;; Crystal load caps
+  (footprint "Capacitor_SMD:C_0402" (at 31 21 0) (layer "F.Cu") (property "Reference" "C10") (property "Value" "22pF"))
+  (footprint "Capacitor_SMD:C_0402" (at 33 21 0) (layer "F.Cu") (property "Reference" "C11") (property "Value" "22pF"))
+
+  ;; Passives - I2C pullups
+  (footprint "Resistor_SMD:R_0603" (at 42 20 90) (layer "F.Cu") (property "Reference" "R15") (property "Value" "1kΩ"))
+  (footprint "Resistor_SMD:R_0603" (at 44 20 90) (layer "F.Cu") (property "Reference" "R16") (property "Value" "1kΩ"))
+
+  ;; Battery voltage divider
+  (footprint "Resistor_SMD:R_0603" (at 40 12 0) (layer "F.Cu") (property "Reference" "R9") (property "Value" "10kΩ"))
+  (footprint "Resistor_SMD:R_0603" (at 42 12 0) (layer "F.Cu") (property "Reference" "R10") (property "Value" "10kΩ"))
+
+  ;; Test pads (PWR, GND, DEBUG)
+  (footprint "TestPoint:TestPoint_Pad_D1.0mm" (at 52 4 0) (layer "F.Cu") (property "Reference" "TP1") (property "Value" "PWR"))
+  (footprint "TestPoint:TestPoint_Pad_D1.0mm" (at 52 6 0) (layer "F.Cu") (property "Reference" "TP2") (property "Value" "GND"))
+  (footprint "TestPoint:TestPoint_Pad_D1.0mm" (at 52 8 0) (layer "F.Cu") (property "Reference" "TP3") (property "Value" "DEBUG"))
+
+  ;; ===== ZONES (Copper Fills) =====
+  ;; L2 — GND Plane (entire board)
+  (zone (net 5) (net_name "GND") (layer "In1.Cu") (hatch edge 0.5) (connect_pads yes) (clearance 0.2)
+    (min_thickness 0.25) (filled_areas_thickness no)
+    (fill yes (thermal_gap 0.2) (thermal_bridge_width 0.3))
+    (polygon (pts
+      (xy 0.5 0.5) (xy 55.5 0.5) (xy 55.5 37.5) (xy 0.5 37.5)))
+  )
+  ;; L3 — Power Plane (split: 5V left half, 3.3V right half)
+  (zone (net 2) (net_name "VCC_5V0") (layer "In2.Cu") (hatch edge 0.5) (connect_pads yes) (clearance 0.2)
+    (min_thickness 0.25) (filled_areas_thickness no)
+    (fill yes (thermal_gap 0.2) (thermal_bridge_width 0.3))
+    (polygon (pts
+      (xy 0.5 0.5) (xy 28 0.5) (xy 28 37.5) (xy 0.5 37.5)))
+  )
+  (zone (net 3) (net_name "VCC_3V3") (layer "In2.Cu") (hatch edge 0.5) (connect_pads yes) (clearance 0.2)
+    (min_thickness 0.25) (filled_areas_thickness no)
+    (fill yes (thermal_gap 0.2) (thermal_bridge_width 0.3))
+    (polygon (pts
+      (xy 28 0.5) (xy 55.5 0.5) (xy 55.5 37.5) (xy 28 37.5)))
+  )
+
+  ;; ===== TRACK ROUTING NOTES =====
+  ;; Power traces: 0.5mm-1.5mm, 2oz equivalent
+  ;; SPI/High-speed: 0.2mm, matched length on SPI3 IMU bus
+  ;; I2C: 0.2mm, 10kΩ pullups near ESP32
+  ;; Motor PWM: 0.3mm, star-ground with TB6612
+  ;; Camera parallel bus: 0.15mm, length-matched within 5mm
+  ;; USB D+/D-: 0.3mm, differential pair 90Ω
+  ;; Antenna keep-out: 5mm from ESP32 antenna edge (PCB right edge)
+  ;; TOF window: 45° clear zone at front edge
+  ;; Charging contacts: exposed copper pads at bottom edge, ENIG finish
+
+  ;; ===== CRITICAL TRACK SEGMENTS (routing must be completed in KiCad GUI) =====
+  ;; ── Power from Battery to Buck converters ──
+  (segment (start 6 4) (end 8 4) (width 1.0) (layer "F.Cu") (net 1)) ;; VBAT
+  (segment (start 8 4) (end 14 4) (width 1.0) (layer "F.Cu") (net 1))
+  ;; ── 5V Rail distribution ──
+  (segment (start 14 8) (end 28 8) (width 0.8) (layer "F.Cu") (net 2)) ;; 5V
+  ;; ── 3.3V Rail distribution ──
+  (segment (start 16 10) (end 28 10) (width 0.8) (layer "F.Cu") (net 3)) ;; 3.3V
+  ;; ── I2C Bus (SDA/SCL) ──
+  (segment (start 14 29) (end 28 28) (width 0.2) (layer "F.Cu") (net 10)) ;; SDA
+  (segment (start 14 30) (end 28 29) (width 0.2) (layer "F.Cu") (net 11)) ;; SCL
+  ;; ── SPI3 Bus (IMU → ESP32, critical short traces) ──
+  (segment (start 20 22) (end 28 28) (width 0.2) (layer "F.Cu") (net 20)) ;; SCLK
+  (segment (start 20 21) (end 28 27) (width 0.2) (layer "F.Cu") (net 21)) ;; MOSI
+  (segment (start 20 20) (end 28 26) (width 0.2) (layer "F.Cu") (net 22)) ;; MISO
+  (segment (start 20 23) (end 28 25) (width 0.2) (layer "F.Cu") (net 23)) ;; CS
+  ;; ── Motor control ──
+  (segment (start 14 9) (end 28 20) (width 0.3) (layer "F.Cu") (net 60)) ;; AIN1
+  (segment (start 14 10) (end 28 19) (width 0.3) (layer "F.Cu") (net 61)) ;; AIN2
+  (segment (start 14 11) (end 28 18) (width 0.3) (layer "F.Cu") (net 62)) ;; PWMA
+  (segment (start 14 12) (end 28 17) (width 0.3) (layer "F.Cu") (net 63)) ;; BIN1
+  (segment (start 14 13) (end 28 16) (width 0.3) (layer "F.Cu") (net 64)) ;; BIN2
+  (segment (start 14 14) (end 28 15) (width 0.3) (layer "F.Cu") (net 65)) ;; PWMB
+  ;; ── Battery ADC sense ──
+  (segment (start 40 12) (end 42 12) (width 0.2) (layer "F.Cu") (net 6)) ;; VBAT_SENSE
+  ;; ── TOF XSHUT/INT ──
+  (segment (start 6 32) (end 28 30) (width 0.2) (layer "F.Cu") (net 70)) ;; XSHUT_L
+  (segment (start 50 32) (end 28 31) (width 0.2) (layer "F.Cu") (net 71)) ;; XSHUT_R
+  ;; ── NeoPixel data ──
+  (segment (start 42 28) (end 28 24) (width 0.2) (layer "F.Cu") (net 80))
+  ;; ── TFT SPI2 ──
+  (segment (start 0 24) (end 28 32) (width 0.2) (layer "F.Cu") (net 110)) ;; SCLK
+  (segment (start 0 25) (end 28 33) (width 0.2) (layer "F.Cu") (net 111)) ;; MOSI
+  ;; ── I2S Audio ──
+  (segment (start 28 38) (end 28 34) (width 0.2) (layer "F.Cu") (net 100)) ;; BCK
+  (segment (start 28 37) (end 28 35) (width 0.2) (layer "F.Cu") (net 101)) ;; WS
+  ;; ── USB DP/DN ──
+  (segment (start 56 36) (end 28 36) (width 0.3) (layer "F.Cu") (net 120)) ;; USB_DP
+  (segment (start 56 34) (end 28 37) (width 0.3) (layer "F.Cu") (net 121)) ;; USB_DN
+)
